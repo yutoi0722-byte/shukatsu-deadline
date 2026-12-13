@@ -1,0 +1,1 @@
+{"bin":{"shukatsu-deadline":"src/cli.js"},"description":"Parse Japanese job-hunting deadline expressions (ES締切・面接日時) into ISO dates","engines":{"node":">=18"},"license":"MIT","main":"src/index.js","name":"shukatsu-deadline","scripts":{"test":"node --test"},"version":"0.1.0"}
