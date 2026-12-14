@@ -38,3 +38,16 @@ test('extract from email text, sorted', () => {
   assert.equal(found[0].date.getDate(), 16);
   assert.equal(found[1].date.getDate(), 24);
 });
+
+test('extract does not duplicate a full date', () => {
+  const found = extractDeadlines('ES締切は2026年12月18日13時です。', now);
+  assert.equal(found.length, 1);
+  assert.equal(found[0].date.getHours(), 13);
+});
+
+test('extract picks up relative expressions', () => {
+  const found = extractDeadlines('明日17時までに提出してください。', now);
+  assert.equal(found.length, 1);
+  assert.equal(found[0].date.getDate(), 15);
+  assert.equal(found[0].date.getHours(), 17);
+});
