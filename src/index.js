@@ -52,15 +52,25 @@ function startOfDay(d) { const x = new Date(d); x.setHours(0, 0, 0, 0); return x
 /** Extract every deadline-like expression from a block of text (e.g. an email). */
 function extractDeadlines(text, now = new Date()) {
   const patterns = [
-    /\d{4}年\d{1,2}月\d{1,2}日(?:\s*\d{1,2}[:時]\d{0,2})?/g,
-    /\d{1,2}月\d{1,2}日(?:（[日月火水木金土]）)?(?:\s*\d{1,2}:\d{2})?/g,
+    /\d{4}年\d{1,2}月\d{1,2}日(?:（[日月火水木金土]）)?(?:\s*\d{1,2}[:時]\d{0,2})?/g,
+    /\d{1,2}月\d{1,2}日(?:（[日月火水木金土]）)?(?:\s*\d{1,2}[:時]\d{0,2})?/g,
     /\d{1,2}\/\d{1,2}(?:\s*\d{1,2}:\d{2})?/g,
+    /(?:今日|明日|明後日)(?:\s*\d{1,2}[:時]\d{0,2})?/g,
+    /(?:今週|来週)[日月火水木金土]曜(?:日)?(?:\s*\d{1,2}[:時]\d{0,2})?/g,
   ];
   const found = [];
+  const spans = [];
   for (const p of patterns) {
     for (const match of String(text).matchAll(p)) {
+      const start = match.index;
+      const end = start + match[0].length;
+      // A full date also matches the shorter month/day pattern; keep the longest.
+      if (spans.some(([s, e]) => start >= s && end <= e)) continue;
       const date = parseDeadline(match[0], now);
-      if (date) found.push({ text: match[0].trim(), date });
+      if (date) {
+        spans.push([start, end]);
+        found.push({ text: match[0].trim(), date });
+      }
     }
   }
   return found.sort((a, b) => a.date - b.date);
