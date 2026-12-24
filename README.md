@@ -9,8 +9,10 @@ and never miss an entry-sheet deadline again.
 
 ## Install
 
+Not published to npm yet, so install it from GitHub:
+
 ```sh
-npm install shukatsu-deadline
+npm install github:yutoi0722-byte/shukatsu-deadline
 ```
 
 ## Usage
@@ -28,16 +30,27 @@ extractDeadlines(emailText);
 ## CLI
 
 ```sh
-echo "ES締切は12月24日23:59です" | npx shukatsu-deadline
+echo "ES締切は12月24日23:59です" | npx github:yutoi0722-byte/shukatsu-deadline
 ```
 
 ## Supported formats
 
-- `2026年12月18日13時` / `2026年12月18日 13:00`
-- `12月24日` / `12月24日（木）23:59` (defaults to 23:59)
-- `12/24 23:59`
-- `今日` / `明日` / `明後日` with optional time
-- `今週金曜` / `来週月曜` with optional time
+Dates:
+
+- `2026年12月18日` / `2026/12/18`
+- `12月24日` / `12/24` (rolls to next year if already past)
+- `今日` / `明日` / `明後日`
+- `今週金曜` / `来週月曜` / `来週の月曜日` / `再来週月曜` (weeks run Monday to Sunday)
+
+A weekday note such as `（木）`, `(木)` or `（月・祝）` may follow the date.
+
+Times (23:59 is assumed when there is none):
+
+- `13:00` / `13時` / `13時30分` / `13時半`
+- `午前9時` / `午後5時` / `正午`
+
+Full-width characters (`１２月２４日 １２：００`) work too.
+Impossible dates such as `2月30日` are ignored.
 
 ## License
 
